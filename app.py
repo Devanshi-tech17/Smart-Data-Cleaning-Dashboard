@@ -1,4 +1,5 @@
 import streamlit as st
+import pandas as pd
 
 # ------------------------------
 # Page Configuration
@@ -40,3 +41,47 @@ uploaded_file = st.file_uploader(
     "Choose a CSV file",
     type=["csv"]
 )
+if uploaded_file is not None:
+    df = pd.read_csv(uploaded_file)
+
+    st.success("✅ File uploaded successfully!")
+
+    st.subheader("Dataset Preview")
+
+    st.dataframe(df.head())
+    # ------------------------------
+# Dataset Information
+# ------------------------------
+
+st.subheader("📊 Dataset Information")
+
+rows = df.shape[0]
+columns = df.shape[1]
+missing_values = df.isnull().sum().sum()
+duplicate_rows = df.duplicated().sum()
+
+col1, col2, col3, col4 = st.columns(4)
+
+with col1:
+    st.metric("Rows", rows)
+
+with col2:
+    st.metric("Columns", columns)
+
+with col3:
+    st.metric("Missing Values", missing_values)
+
+with col4:
+    st.metric("Duplicate Rows", duplicate_rows)
+    # ------------------------------
+# Column Information
+# ------------------------------
+
+st.subheader("📋 Column Information")
+
+column_info = pd.DataFrame({
+    "Column Name": df.columns,
+    "Data Type": df.dtypes.astype(str)
+})
+
+st.dataframe(column_info, use_container_width=True)
