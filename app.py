@@ -85,3 +85,18 @@ column_info = pd.DataFrame({
 })
 
 st.dataframe(column_info, use_container_width=True)
+# ------------------------------
+# Missing Value Analysis
+# ------------------------------
+
+st.subheader("🧹 Missing Value Analysis")
+
+missing_df = pd.DataFrame({
+    "Column": df.columns,
+    "Missing Values": df.isnull().sum().values,
+    "Missing Percentage": (
+        df.isnull().sum() / len(df) * 100
+    ).round(2).values
+})
+
+st.dataframe(missing_df, use_container_width=True)
