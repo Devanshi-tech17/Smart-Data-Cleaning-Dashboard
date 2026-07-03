@@ -100,3 +100,31 @@ missing_df = pd.DataFrame({
 })
 
 st.dataframe(missing_df, use_container_width=True)
+# ------------------------------
+# Data Cleaning
+# ------------------------------
+
+st.subheader("🧹 Data Cleaning")
+if st.button("Remove Duplicate Rows"):
+
+    before = len(df)
+
+    df = df.drop_duplicates()
+
+    after = len(df)
+
+    removed = before - after
+
+    st.success(f"✅ {removed} duplicate row(s) removed successfully!")
+
+    st.dataframe(df.head())
+    option = st.selectbox(
+    "Choose a Cleaning Method",
+    [
+        "Remove Duplicates",
+        "Drop Missing Values",
+        "Fill Missing Values"
+    ]
+)
+
+st.write("You selected:", option)
